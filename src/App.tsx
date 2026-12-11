@@ -7,6 +7,9 @@ import { HomeView } from './components/HomeView';
 import { SettingsView } from './components/SettingsView';
 import { ToolShell } from './components/ToolShell';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
+import { adService, notifyAdEvent } from './services/adService';
+import { AppOpenAdModal } from './components/AppOpenAdModal';
+import { InterstitialAdModal } from './components/InterstitialAdModal';
 
 // PDF & Documents
 import { ImageToPdfTool } from './tools/pdf/ImageToPdfTool';
@@ -64,6 +67,61 @@ function readJsonArray<T extends string>(key: string): T[] {
   } catch {
     return [];
   }
+}
+
+export function parseToolFromLocation(): ToolId | null {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    // 1. Search Query Parameters (e.g. ?tool=xyz or ?appParams=tool=xyz)
+    const searchParams = new URLSearchParams(window.location.search);
+    const directTool = searchParams.get('tool');
+    if (directTool && TOOL_MAP[directTool as ToolId]) {
+      return directTool as ToolId;
+    }
+    const appParams = searchParams.get('appParams');
+    if (appParams) {
+      const match = appParams.match(/tool=([a-z0-9-]+)/i);
+      if (match && TOOL_MAP[match[1] as ToolId]) {
+        return match[1] as ToolId;
+      }
+      try {
+        const parsed = JSON.parse(appParams);
+        if (parsed.tool && TOOL_MAP[parsed.tool as ToolId]) {
+          return parsed.tool as ToolId;
+        }
+      } catch {
+        // Continue
+      }
+    }
+  } catch {
+    // Ignore
+  }
+
+  try {
+    // 2. Hash parameter formats (#tool=xyz or #appParams=tool=xyz)
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash.startsWith('tool=')) {
+      const candidate = hash.slice(5) as ToolId;
+      if (TOOL_MAP[candidate]) return candidate;
+    }
+    const hashParams = new URLSearchParams(hash);
+    const hashTool = hashParams.get('tool');
+    if (hashTool && TOOL_MAP[hashTool as ToolId]) {
+      return hashTool as ToolId;
+    }
+    const hashAppParams = hashParams.get('appParams');
+    if (hashAppParams) {
+      const match = hashAppParams.match(/tool=([a-z0-9-]+)/i);
+      if (match && TOOL_MAP[match[1] as ToolId]) {
+        return match[1] as ToolId;
+      }
+    }
+  } catch {
+    // Ignore
+  }
+
+  return null;
 }
 
 function renderToolComponent(id: ToolId): React.ReactNode {
@@ -141,15 +199,23 @@ export default function App() {
     }
   });
 
-  const [activeTab, setActiveTab] = useState<NavTab>('home');
-  const [activeToolId, setActiveToolId] = useState<ToolId | null>(() => {
-    const hash = window.location.hash;
-    if (hash.startsWith('#tool=')) {
-      const candidate = hash.slice(6) as ToolId;
-      if (TOOL_MAP[candidate]) return candidate;
-    }
-    return null;
+  const [adState, setAdState] = useState<{
+    showAppOpen: boolean;
+    showInterstitial: boolean;
+    interstitialContext?: 'download' | 'return_home';
+  }>({
+    showAppOpen: false,
+    showInterstitial: false,
   });
+
+  useEffect(() => {
+    return adService.subscribe((state) => {
+      setAdState(state);
+    });
+  }, []);
+
+  const [activeTab, setActiveTab] = useState<NavTab>('home');
+  const [activeToolId, setActiveToolId] = useState<ToolId | null>(() => parseToolFromLocation());
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('All');
@@ -190,7 +256,7 @@ export default function App() {
     }
   }, [recentIds]);
 
-  // Record tool in Recently Used even when opened from a direct #tool=... link or hashchange
+  // Record tool in Recently Used even when opened from a direct link or hashchange
   useEffect(() => {
     if (!activeToolId) return;
     setRecentIds((prev) => {
@@ -199,21 +265,18 @@ export default function App() {
     });
   }, [activeToolId]);
 
-  // Handle browser / Android WebView back button via hash changes
+  // Handle browser / Android WebView back button & deep link changes via hash & popstate
   useEffect(() => {
-    const onHashChange = () => {
-      const hash = window.location.hash;
-      if (hash.startsWith('#tool=')) {
-        const candidate = hash.slice(6) as ToolId;
-        if (TOOL_MAP[candidate]) {
-          setActiveToolId(candidate);
-          return;
-        }
-      }
-      setActiveToolId(null);
+    const onLocationChange = () => {
+      const targetTool = parseToolFromLocation();
+      setActiveToolId(targetTool);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('popstate', onLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('popstate', onLocationChange);
+    };
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -232,6 +295,8 @@ export default function App() {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    // Natural break: user returns to home from a tool
+    notifyAdEvent('return_home');
   }, []);
 
   const handleSelectTab = useCallback((tab: NavTab) => {
@@ -321,6 +386,16 @@ export default function App() {
           <span>You are offline — tools still work on your device</span>
         </div>
       )}
+      {/* Full-Screen Ad Modals */}
+      <AppOpenAdModal
+        isOpen={adState.showAppOpen}
+        onClose={() => adService.closeAppOpen()}
+      />
+      <InterstitialAdModal
+        isOpen={adState.showInterstitial}
+        onClose={() => adService.closeInterstitial()}
+        context={adState.interstitialContext}
+      />
     </div>
   );
 }

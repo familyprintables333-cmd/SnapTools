@@ -119,7 +119,7 @@ export const BackgroundRemoverTool: React.FC = () => {
                     : 'text-[#64748B] dark:text-[#94A3B8]'
                 }`}
               >
-                Auto AI Cutout
+                Auto Cutout
               </button>
               <button
                 type="button"

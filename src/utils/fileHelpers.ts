@@ -7,6 +7,8 @@ export function formatBytes(bytes: number): string {
   return `${value >= 100 ? value.toFixed(0) : value >= 10 ? value.toFixed(1) : value.toFixed(2)} ${sizes[i]}`;
 }
 
+import { notifyAdEvent } from '../services/adService';
+
 export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -16,6 +18,11 @@ export function downloadBlob(blob: Blob, filename: string): void {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+  // Trigger interstitial frequency check after download
+  setTimeout(() => {
+    notifyAdEvent('download');
+  }, 600);
 }
 
 export function readFileAsArrayBuffer(file: File): Promise<ArrayBuffer> {

@@ -102,7 +102,7 @@ export async function removeBackgroundAuto(
 
 /**
  * Crisp-edge on-device segmentation for clean logos and solid cutouts.
- * Uses the same real segmentation model as Auto AI Cutout (never colour-averaging fallback)
+ * Uses the same real segmentation model as Auto Cutout (never colour-averaging fallback)
  * and tightens semi-transparent edge halos according to tolerance so the subject stays solid.
  */
 export async function removeBackgroundCleanBackdrop(

@@ -1,18 +1,15 @@
 /**
- * Centralized advertisement configuration for SnapTools.
- *
- * TODO: Configure your real ad network (e.g., Google AdSense / AdMob WebView bridge)
- * before enabling banner rendering.
- *
- * Rules enforced by design:
- * - Never block file downloads or core tool actions behind ads.
- * - Never display interstitial or full-screen ads.
- * - Only one slim footer banner space is reserved on Home and Tool screens.
+ * Real AdMob configuration for SnapTools.
+ * Verified unit IDs for App Open, Interstitial, Banner, and Native.
  */
 export const adsConfig = {
-  // TODO: Set to true only after inserting a verified publisher/slot ID.
-  enabled: false,
-  provider: 'none' as 'none' | 'adsense' | 'webview-bridge',
-  publisherId: '', // TODO: Add publisher ID here
-  footerBannerSlotId: '', // TODO: Add slim footer banner slot ID here
+  enabled: true,
+  appId: 'ca-app-pub-2332538779918147~4275021302',
+  publisherId: 'ca-app-pub-2332538779918147',
+  appOpenSlotId: 'ca-app-pub-2332538779918147/9335776296',
+  interstitialSlotId: 'ca-app-pub-2332538779918147/4786157197',
+  bannerSlotId: 'ca-app-pub-2332538779918147/8701351478',
+  nativeSlotId: 'ca-app-pub-2332538779918147/6281916749',
+  // Interstitial frequency cap: minimum 3 minutes between interstitial displays
+  interstitialCooldownMs: 3 * 60 * 1000,
 };

@@ -291,7 +291,7 @@ export const PictureToLogoTool: React.FC = () => {
                   [
                     { id: 'original', label: 'Keep Original' },
                     { id: 'backdrop', label: 'Clean Backdrop' },
-                    { id: 'ai', label: 'Auto AI Cutout' },
+                    { id: 'ai', label: 'Auto Cutout' },
                   ] as { id: BgMode; label: string }[]
                 ).map((m) => (
                   <button
