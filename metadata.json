@@ -1,0 +1,10 @@
+{
+  "name": "Remix SnapTools — All-in-One Tools",
+  "description": "29 free PDF, image, QR, text, calculator, and timer tools that run right in your browser.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

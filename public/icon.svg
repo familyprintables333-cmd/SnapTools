@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="116" fill="#C6F135"/>
+  <!-- Dark Toolbox Body -->
+  <path d="M180 156C180 138.327 194.327 124 212 124H300C317.673 124 332 138.327 332 156V180H180V156Z" stroke="#0B0F19" stroke-width="26" stroke-linejoin="round"/>
+  <rect x="92" y="180" width="328" height="212" rx="34" fill="#0B0F19"/>
+  <!-- Subtle top lid seam -->
+  <path d="M92 246H420" stroke="#C6F135" stroke-opacity="0.22" stroke-width="10"/>
+  <!-- Lightning Bolt inside toolbox -->
+  <path d="M276 208L204 298H254L234 368L312 276H260L276 208Z" fill="#C6F135"/>
+</svg>
