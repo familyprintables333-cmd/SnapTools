@@ -1,10 +1,20 @@
 import React, { useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+
+interface AmortizationRow {
+  month: number;
+  emi: number;
+  principal: number;
+  interest: number;
+  balance: number;
+}
 
 export const LoanEmiTool: React.FC = () => {
   const [principal, setPrincipal] = useState('25000');
   const [annualRate, setAnnualRate] = useState('7.5');
   const [tenureValue, setTenureValue] = useState('5');
   const [tenureUnit, setTenureUnit] = useState<'years' | 'months'>('years');
+  const [showSchedule, setShowSchedule] = useState(false);
 
   const calc = useMemo(() => {
     const P = parseFloat(principal) || 0;
@@ -28,6 +38,24 @@ export const LoanEmiTool: React.FC = () => {
     const principalPct = (P / totalPayment) * 100;
     const interestPct = 100 - principalPct;
 
+    const schedule: AmortizationRow[] = [];
+    let balance = P;
+    for (let m = 1; m <= n; m++) {
+      const interest = balance * r;
+      let principalPart = emi - interest;
+      if (m === n || principalPart > balance) {
+        principalPart = balance;
+      }
+      balance = Math.max(0, balance - principalPart);
+      schedule.push({
+        month: m,
+        emi: principalPart + interest,
+        principal: principalPart,
+        interest,
+        balance,
+      });
+    }
+
     return {
       emi,
       totalInterest,
@@ -35,6 +63,7 @@ export const LoanEmiTool: React.FC = () => {
       months: n,
       principalPct,
       interestPct,
+      schedule,
     };
   }, [principal, annualRate, tenureValue, tenureUnit]);
 
@@ -147,6 +176,47 @@ export const LoanEmiTool: React.FC = () => {
               <span>Principal: {calc.principalPct.toFixed(1)}%</span>
               <span>Interest: {calc.interestPct.toFixed(1)}%</span>
             </div>
+          </div>
+
+          {/* Amortisation Schedule Section */}
+          <div className="pt-4 border-t border-black/8 dark:border-white/8 space-y-4">
+            <button
+              type="button"
+              onClick={() => setShowSchedule((v) => !v)}
+              className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[#F6F7FB] dark:bg-[#0B0F19] border border-black/8 dark:border-white/8 flex items-center justify-between text-sm font-semibold text-[#111827] dark:text-[#F8FAFC] hover:border-[#C6F135]/50 transition cursor-pointer"
+            >
+              <span>Amortisation Schedule ({calc.months} Months)</span>
+              {showSchedule ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+
+            {showSchedule && (
+              <div className="rounded-2xl border border-black/8 dark:border-white/8 overflow-hidden bg-[#F6F7FB] dark:bg-[#0B0F19]">
+                <div className="max-h-96 overflow-y-auto">
+                  <table className="w-full text-left text-xs sm:text-sm font-mono">
+                    <thead className="sticky top-0 bg-white dark:bg-[#151B2D] text-[#64748B] dark:text-[#94A3B8] border-b border-black/8 dark:border-white/8">
+                      <tr>
+                        <th className="py-3 px-4 font-semibold">Month</th>
+                        <th className="py-3 px-4 font-semibold">Payment</th>
+                        <th className="py-3 px-4 font-semibold">Principal</th>
+                        <th className="py-3 px-4 font-semibold">Interest</th>
+                        <th className="py-3 px-4 font-semibold text-right">Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/5 dark:divide-white/5 text-[#111827] dark:text-[#F8FAFC]">
+                      {calc.schedule.map((row) => (
+                        <tr key={row.month} className="hover:bg-black/5 dark:hover:bg-white/5">
+                          <td className="py-2.5 px-4 text-[#64748B] dark:text-[#94A3B8]">#{row.month}</td>
+                          <td className="py-2.5 px-4">{money(row.emi)}</td>
+                          <td className="py-2.5 px-4 text-[#3F6212] dark:text-[#C6F135]">{money(row.principal)}</td>
+                          <td className="py-2.5 px-4 text-[#7C5CFF]">{money(row.interest)}</td>
+                          <td className="py-2.5 px-4 text-right font-bold">{money(row.balance)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

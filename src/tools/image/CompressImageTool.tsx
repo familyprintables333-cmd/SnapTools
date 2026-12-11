@@ -14,7 +14,8 @@ export const CompressImageTool: React.FC = () => {
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(null);
   const [quality, setQuality] = useState(75);
-  const [outputFormat, setOutputFormat] = useState<'image/jpeg' | 'image/webp'>('image/jpeg');
+  const [targetSizeKB, setTargetSizeKB] = useState<string>('');
+  const [outputFormat, setOutputFormat] = useState<'image/jpeg' | 'image/webp' | 'image/png'>('image/jpeg');
   const [compressedUrl, setCompressedUrl] = useState<string | null>(null);
   const [compressedBlob, setCompressedBlob] = useState<Blob | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,6 +32,8 @@ export const CompressImageTool: React.FC = () => {
       setDimensions({ w: img.naturalWidth, h: img.naturalHeight });
       if (file.type === 'image/webp') {
         setOutputFormat('image/webp');
+      } else if (file.type === 'image/png') {
+        setOutputFormat('image/png');
       } else {
         setOutputFormat('image/jpeg');
       }
@@ -58,18 +61,57 @@ export const CompressImageTool: React.FC = () => {
         }
         ctx.drawImage(img, 0, 0);
 
-        const q = quality / 100;
-        const url = canvas.toDataURL(outputFormat, q);
-        canvas.toBlob(
-          (blob) => {
-            if (!cancelled && blob) {
-              setCompressedBlob(blob);
-              setCompressedUrl(url);
+        let finalBlob: Blob | null = null;
+        let finalUrl = '';
+        const targetBytes = parseFloat(targetSizeKB) > 0 ? parseFloat(targetSizeKB) * 1024 : 0;
+
+        if (targetBytes > 0 && outputFormat !== 'image/png') {
+          // Binary search quality to hit or be under target size
+          let low = 5;
+          let high = 100;
+          let bestQ = 75;
+          let bestBlob: Blob | null = null;
+          let bestUrl = '';
+
+          for (let iter = 0; iter < 7; iter++) {
+            const mid = Math.round((low + high) / 2);
+            const q = mid / 100;
+            const url = canvas.toDataURL(outputFormat, q);
+            const blob = await new Promise<Blob | null>((resolve) =>
+              canvas.toBlob((b) => resolve(b), outputFormat, q)
+            );
+            if (blob) {
+              bestQ = mid;
+              bestBlob = blob;
+              bestUrl = url;
+              if (blob.size <= targetBytes) {
+                // If within target, try slightly higher quality
+                low = mid + 1;
+              } else {
+                high = mid - 1;
+              }
+            } else {
+              break;
             }
-          },
-          outputFormat,
-          q
-        );
+          }
+          finalBlob = bestBlob;
+          finalUrl = bestUrl;
+          if (bestQ !== quality) {
+            setQuality(bestQ);
+          }
+        } else {
+          const q = outputFormat === 'image/png' ? undefined : quality / 100;
+          const url = canvas.toDataURL(outputFormat, q);
+          finalBlob = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob((b) => resolve(b), outputFormat, q)
+          );
+          finalUrl = url;
+        }
+
+        if (!cancelled && finalBlob) {
+          setCompressedBlob(finalBlob);
+          setCompressedUrl(finalUrl);
+        }
       } catch {
         if (!cancelled) setError("Couldn't compress this image.");
       }
@@ -78,7 +120,7 @@ export const CompressImageTool: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [sourceUrl, quality, outputFormat]);
+  }, [sourceUrl, quality, outputFormat, targetSizeKB]);
 
   const savedBytes =
     sourceFile && compressedBlob ? sourceFile.size - compressedBlob.size : 0;
@@ -94,7 +136,7 @@ export const CompressImageTool: React.FC = () => {
         multiple={false}
         maxSizeMB={50}
         title="Drop an image to compress"
-        subtitle="Pick a quality level and check the file size before downloading."
+        subtitle="Pick quality, format, or set a target file size in KB."
         validateFile={(f) =>
           f.type.startsWith('image/') ? null : `"${f.name}" is not a valid image file.`
         }
@@ -109,7 +151,7 @@ export const CompressImageTool: React.FC = () => {
 
       {sourceFile && sourceUrl && (
         <div className="rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 sm:p-6 space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label
                 htmlFor="compress-quality"
@@ -123,9 +165,32 @@ export const CompressImageTool: React.FC = () => {
                 type="range"
                 min={10}
                 max={100}
+                disabled={Boolean(parseFloat(targetSizeKB) > 0)}
                 value={quality}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="w-full"
+                onChange={(e) => {
+                  setTargetSizeKB('');
+                  setQuality(Number(e.target.value));
+                }}
+                className="w-full disabled:opacity-40"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="compress-target-size"
+                className="block text-sm font-medium text-[#111827] dark:text-[#F8FAFC] mb-2"
+              >
+                Target Size (KB, optional)
+              </label>
+              <input
+                id="compress-target-size"
+                type="number"
+                min={10}
+                max={50000}
+                value={targetSizeKB}
+                placeholder="e.g. 250 KB"
+                onChange={(e) => setTargetSizeKB(e.target.value)}
+                className="w-full min-h-[44px] rounded-xl border border-black/10 dark:border-white/10 bg-[#F6F7FB] dark:bg-[#0B0F19] px-3 font-mono text-sm text-[#111827] dark:text-[#F8FAFC]"
               />
             </div>
 
@@ -139,11 +204,12 @@ export const CompressImageTool: React.FC = () => {
               <select
                 id="compress-format"
                 value={outputFormat}
-                onChange={(e) => setOutputFormat(e.target.value as 'image/jpeg' | 'image/webp')}
+                onChange={(e) => setOutputFormat(e.target.value as typeof outputFormat)}
                 className="w-full min-h-[44px] rounded-xl border border-black/10 dark:border-white/10 bg-[#F6F7FB] dark:bg-[#0B0F19] px-3 text-sm text-[#111827] dark:text-[#F8FAFC]"
               >
                 <option value="image/jpeg">JPG (Works everywhere)</option>
                 <option value="image/webp">WebP (Smallest size)</option>
+                <option value="image/png">PNG</option>
               </select>
             </div>
           </div>
@@ -168,7 +234,7 @@ export const CompressImageTool: React.FC = () => {
                 {compressedBlob ? formatBytes(compressedBlob.size) : '—'}
               </p>
               <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
-                {outputFormat === 'image/webp' ? 'WebP' : 'JPG'} · {quality}%
+                {outputFormat === 'image/webp' ? 'WebP' : outputFormat === 'image/png' ? 'PNG' : 'JPG'} · {quality}%
               </span>
             </div>
 
@@ -218,7 +284,7 @@ export const CompressImageTool: React.FC = () => {
             disabled={!compressedBlob}
             onClick={() => {
               if (!compressedBlob || !sourceFile) return;
-              const ext = outputFormat === 'image/webp' ? 'webp' : 'jpg';
+              const ext = outputFormat === 'image/webp' ? 'webp' : outputFormat === 'image/png' ? 'png' : 'jpg';
               downloadBlob(compressedBlob, `compressed-${stripExtension(sourceFile.name)}.${ext}`);
             }}
             className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#C6F135] text-[#0B0F19] font-semibold text-sm hover:brightness-95 transition cursor-pointer"
