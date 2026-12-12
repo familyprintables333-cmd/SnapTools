@@ -93,13 +93,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-[#4D7C0F] dark:text-[#C6F135] tracking-wide">
-                29 free tools · No sign-up
+                30 free tools · No sign-up
               </p>
               <h1 className="mt-2 font-display text-2xl sm:text-4xl font-extrabold text-[#111827] dark:text-[#F8FAFC] tracking-tight text-balance">
                 SnapTools
               </h1>
               <p className="mt-2 text-base text-[#475569] dark:text-[#94A3B8]">
-                Free tools for PDFs, images, QR codes, text, and quick math — all running in your browser.
+                Browse all 30 free tools — everything runs privately on your device.
               </p>
               <p className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#0E7490] dark:text-[#22D3EE]">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -114,7 +114,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Search Bar */}
           <div className="relative mt-6">
             <label htmlFor="snaptools-search" className="sr-only">
-              Search all 29 tools
+              Search all 30 tools
             </label>
             <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#64748B] dark:text-[#94A3B8]" />
             <input
@@ -122,7 +122,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search all 29 tools (PDF, QR, BMI...)"
+              placeholder="Search all 30 tools (PDF, QR, BMI...)"
               className={`w-full min-h-[48px] rounded-2xl border border-black/10 dark:border-white/10 bg-[#F6F7FB] dark:bg-[#0B0F19] pl-11 ${
                 searchQuery ? 'pr-11' : 'pr-4'
               } py-3 text-sm sm:text-base text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#C6F135] transition-colors`}
@@ -149,7 +149,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
                 {mode === 'favourites'
                   ? 'Tools you saved for quick access.'
-                  : 'All 29 tools run right in your browser.'}
+                  : 'All 30 tools run right in your browser.'}
               </p>
             </div>
           </div>

@@ -12,7 +12,7 @@ export const CATEGORIES: FilterCategory[] = [
 ];
 
 export const TOOLS_REGISTRY: ToolDefinition[] = [
-  // PDF & Documents (7)
+  // PDF & Documents (8)
   {
     id: 'image-to-pdf',
     name: 'Image to PDF',
@@ -73,11 +73,21 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'pptx-to-pdf',
     name: 'PowerPoint to PDF',
-    description: 'Save .pptx slide text, tables, and pictures as PDF pages.',
+    description: 'Turn .pptx slide presentations into PDF pages in your browser.',
     category: 'PDF & Documents',
     fileTool: true,
     accent: 'lime',
-    keywords: ['pptx', 'powerpoint', 'slides', 'presentation', 'deck', 'pdf'],
+    keywords: ['pptx', 'powerpoint', 'presentation', 'slides', 'convert', 'pdf'],
+  },
+  {
+    id: 'pdf-editor',
+    name: 'PDF Editor',
+    description: 'Add text, draw, highlight, insert shapes, fill forms, and rearrange pages directly in your browser.',
+    category: 'PDF & Documents',
+    popular: true,
+    fileTool: true,
+    accent: 'cyan',
+    keywords: ['edit', 'annotate', 'sign', 'draw', 'text', 'rotate', 'delete pages', 'form'],
   },
 
   // Image (7)

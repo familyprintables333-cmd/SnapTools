@@ -57,7 +57,7 @@ async function refineMaskAlpha(
 }
 
 /**
- * Runs on-device AI background removal using @imgly/background-removal (WASM/ONNX).
+ * Runs on-device background removal using @imgly/background-removal (WASM/ONNX).
  * Keeps the main subject solid and opaque and removes the background cleanly.
  * Throws a clear error if the segmentation model cannot be loaded or run.
  */

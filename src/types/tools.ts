@@ -38,7 +38,8 @@ export type ToolId =
   | 'password-generator'
   | 'color-palette'
   | 'stopwatch-timer'
-  | 'focus-timer';
+  | 'focus-timer'
+  | 'pdf-editor';
 
 export type NavTab = 'home' | 'tools' | 'favourites' | 'settings';
 

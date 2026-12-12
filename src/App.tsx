@@ -19,6 +19,7 @@ import { PdfToImagesTool } from './tools/pdf/PdfToImagesTool';
 import { WordToPdfTool } from './tools/pdf/WordToPdfTool';
 import { ExcelToPdfTool } from './tools/pdf/ExcelToPdfTool';
 import { PptxToPdfTool } from './tools/pdf/PptxToPdfTool';
+import { PdfEditorTool } from './tools/pdf/PdfEditorTool';
 
 // Image
 import { CompressImageTool } from './tools/image/CompressImageTool';
@@ -140,6 +141,8 @@ function renderToolComponent(id: ToolId): React.ReactNode {
       return <ExcelToPdfTool />;
     case 'pptx-to-pdf':
       return <PptxToPdfTool />;
+    case 'pdf-editor':
+      return <PdfEditorTool />;
     case 'compress-image':
       return <CompressImageTool />;
     case 'resize-image':

@@ -9,7 +9,7 @@ import {
   stripExtension,
 } from '../../utils/fileHelpers';
 
-type RemovalMethod = 'ai' | 'backdrop';
+type RemovalMethod = 'auto' | 'backdrop';
 
 const CHECKERBOARD_STYLE: React.CSSProperties = {
   backgroundImage:
@@ -21,7 +21,7 @@ const CHECKERBOARD_STYLE: React.CSSProperties = {
 export const BackgroundRemoverTool: React.FC = () => {
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
-  const [method, setMethod] = useState<RemovalMethod>('ai');
+  const [method, setMethod] = useState<RemovalMethod>('auto');
   const [tolerance, setTolerance] = useState(32);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progressPct, setProgressPct] = useState(0);
@@ -60,7 +60,7 @@ export const BackgroundRemoverTool: React.FC = () => {
 
     try {
       const outBlob =
-        method === 'ai'
+        method === 'auto'
           ? await removeBackgroundAuto(sourceFile, (pct, msg) => {
               setProgressPct(pct);
               setProgressText(msg);
@@ -112,9 +112,9 @@ export const BackgroundRemoverTool: React.FC = () => {
             <div className="inline-flex rounded-2xl bg-[#F6F7FB] dark:bg-[#0B0F19] p-1 border border-black/8 dark:border-white/8">
               <button
                 type="button"
-                onClick={() => setMethod('ai')}
+                onClick={() => setMethod('auto')}
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer ${
-                  method === 'ai'
+                  method === 'auto'
                     ? 'bg-[#C6F135] text-[#0B0F19] font-semibold'
                     : 'text-[#64748B] dark:text-[#94A3B8]'
                 }`}

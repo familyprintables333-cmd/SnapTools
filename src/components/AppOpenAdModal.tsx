@@ -78,7 +78,7 @@ export const AppOpenAdModal: React.FC<AppOpenAdModalProps> = ({ isOpen, onClose 
                 SnapTools is free thanks to ads
               </p>
               <p className="mt-1 text-xs text-[#94A3B8]">
-                Your files never leave your device. All 29 tools run in your browser.
+                Your files never leave your device. All 30 tools run in your browser.
               </p>
             </div>
           </div>

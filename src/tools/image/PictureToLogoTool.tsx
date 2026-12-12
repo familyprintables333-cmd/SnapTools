@@ -9,7 +9,7 @@ import {
   stripExtension,
 } from '../../utils/fileHelpers';
 
-type BgMode = 'original' | 'ai' | 'backdrop';
+type BgMode = 'original' | 'auto' | 'backdrop';
 type LogoShape = 'square' | 'circle';
 type TextPosition = 'none' | 'under' | 'over';
 
@@ -75,7 +75,7 @@ export const PictureToLogoTool: React.FC = () => {
 
     try {
       const blob =
-        activeMode === 'ai'
+        activeMode === 'auto'
           ? await removeBackgroundAuto(sourceFile, (_pct, msg) => setProgressText(msg))
           : await removeBackgroundCleanBackdrop(sourceFile, tolerance, (_pct, msg) =>
               setProgressText(msg)
@@ -291,7 +291,7 @@ export const PictureToLogoTool: React.FC = () => {
                   [
                     { id: 'original', label: 'Keep Original' },
                     { id: 'backdrop', label: 'Clean Backdrop' },
-                    { id: 'ai', label: 'Auto Cutout' },
+                    { id: 'auto', label: 'Auto Cutout' },
                   ] as { id: BgMode; label: string }[]
                 ).map((m) => (
                   <button

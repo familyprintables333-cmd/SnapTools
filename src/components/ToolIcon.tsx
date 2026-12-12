@@ -7,6 +7,7 @@ import {
   FileText,
   FileSpreadsheet,
   Presentation,
+  FilePenLine,
   Minimize2,
   Maximize2,
   RefreshCw,
@@ -53,6 +54,8 @@ export const ToolIcon: React.FC<ToolIconProps> = ({ id, className = 'w-6 h-6' })
       return <FileSpreadsheet className={className} />;
     case 'pptx-to-pdf':
       return <Presentation className={className} />;
+    case 'pdf-editor':
+      return <FilePenLine className={className} />;
     case 'compress-image':
       return <Minimize2 className={className} />;
     case 'resize-image':

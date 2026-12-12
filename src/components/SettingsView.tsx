@@ -81,7 +81,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 Terms of Use
               </h1>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                All 29 tools in SnapTools are free to use for personal, school, and everyday work.
+                All 30 tools in SnapTools are free to use for personal, school, and everyday work.
               </p>
               <h2 className="font-display text-base font-bold text-[#111827] dark:text-[#F8FAFC] pt-2">
                 No Warranty
@@ -112,7 +112,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed pt-2">
-                SnapTools puts 29 everyday PDF, Office, image, QR, text, calculator, converter, and timer tools in one place in your browser.
+                SnapTools puts 30 everyday PDF, Office, image, QR, text, calculator, converter, and timer tools in one place in your browser.
               </p>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                 Everything runs on your device — no sign-up, no paid plans, and no server uploads.
