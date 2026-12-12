@@ -275,16 +275,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
               aria-labelledby={`section-cat-${slug}`}
               className="space-y-3.5 sm:space-y-4"
             >
-              <div className="flex items-baseline justify-between">
+              <div>
                 <h2
                   id={`section-cat-${slug}`}
                   className="font-display text-lg sm:text-xl font-bold text-[#111827] dark:text-[#F8FAFC]"
                 >
                   {category}
                 </h2>
-                <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
-                  {tools.length} {tools.length === 1 ? 'tool' : 'tools'}
-                </span>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {tools.map((tool) => (
