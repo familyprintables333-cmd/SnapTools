@@ -18,7 +18,7 @@ export default defineConfig(() => {
           name: 'SnapTools',
           short_name: 'SnapTools',
           description:
-            '29 free PDF, image, QR, text, calculator, and timer tools that run right in your browser.',
+            '30 free PDF, image, QR, text, calculator, and timer tools that run right in your browser.',
           theme_color: '#0B0F19',
           background_color: '#0B0F19',
           display: 'standalone',
