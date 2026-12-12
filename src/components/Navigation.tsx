@@ -38,7 +38,7 @@ export const DesktopRail: React.FC<NavigationProps> = ({
           onClick={() => onSelectTab('home')}
           className="flex items-center gap-3 text-left w-full rounded-2xl focus-visible:outline-2 focus-visible:outline-[#C6F135] cursor-pointer"
         >
-          <Logo size={40} className="shrink-0" />
+          <Logo size={44} className="shrink-0" />
           <div>
             <span className="font-display text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] block leading-tight">
               SnapTools
@@ -121,8 +121,8 @@ export const MobileHeader: React.FC<{
         onClick={onSelectHome}
         className="flex items-center gap-2.5 min-h-[44px] text-left cursor-pointer"
       >
-        <Logo size={34} />
-        <span className="font-display text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] whitespace-nowrap">
+        <Logo size={40} className="shrink-0" />
+        <span className="font-display text-xl font-extrabold text-[#111827] dark:text-[#F8FAFC] whitespace-nowrap">
           SnapTools
         </span>
       </button>

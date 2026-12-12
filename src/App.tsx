@@ -375,9 +375,17 @@ export default function App() {
           )}
 
           {/* Footer Credit Line */}
-          <footer className="mt-8 text-center">
+          <footer className="mt-8 text-center space-y-1">
+            <img
+              src="/assets/aistudio/zeenix-logo-circular-profile_8105af0f.png"
+              alt="Zeenix Technologies"
+              className="w-11 h-11 rounded-full object-cover mx-auto mb-2.5 shadow-sm ring-1 ring-black/10 dark:ring-white/10"
+            />
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]/70">
-              © 2026 Zeenix Technologies — All rights reserved.
+              © 2026 Zeenix Technologies — Innovating Beyond Limits.
+            </p>
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]/70">
+              Worldwide: United States of America, United Kingdom, Canada, Australia, Brazil, Turkey.
             </p>
           </footer>
         </main>
