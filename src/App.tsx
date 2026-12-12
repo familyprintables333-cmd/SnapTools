@@ -373,6 +373,13 @@ export default function App() {
               onNavigateTab={handleSelectTab}
             />
           )}
+
+          {/* Footer Credit Line */}
+          <footer className="mt-8 text-center">
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]/70">
+              © 2026 Zeenix Technologies — All rights reserved.
+            </p>
+          </footer>
         </main>
       </div>
 
