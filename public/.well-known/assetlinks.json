@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zeenix.snaptools",
+      "sha256_cert_fingerprints": [
+        "F3:05:38:C1:BB:E9:D7:A9:68:B9:4E:27:F7:32:AF:A2:91:E9:84:82:46:81:EC:7C:B7:F8:5E:39:6C:93:78:36"
+      ]
+    }
+  }
+]
