@@ -375,24 +375,24 @@ export default function App() {
           )}
 
           {/* Footer Credit Line */}
-          <footer className="mt-8 text-center space-y-1">
+          <footer className="mt-10 text-center space-y-2 font-sans">
             <img
               src="/assets/aistudio/zeenix-logo-circular-profile_8105af0f.png"
               alt="Zeenix Technologies"
-              className="w-11 h-11 rounded-full object-cover mx-auto mb-2.5 shadow-sm ring-1 ring-black/10 dark:ring-white/10"
+              className="w-11 h-11 rounded-full object-cover mx-auto mb-3 shadow-sm ring-1 ring-black/10 dark:ring-white/10"
             />
-            <p className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">SnapTools</p>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
+            <p className="font-display text-base font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">SnapTools</p>
+            <p className="text-[13px] font-medium leading-relaxed text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
               SnapTools is a free all-in-one tools app with 30 handy tools for PDFs, images, QR codes and everyday tasks, all in one place.
             </p>
-            <p className="text-xs space-x-4">
-              <a href="/privacy.html" className="underline text-[#64748B] dark:text-[#94A3B8]">Privacy Policy</a>
-              <a href="/terms.html" className="underline text-[#64748B] dark:text-[#94A3B8]">Terms &amp; Conditions</a>
+            <p className="font-display text-[13px] font-semibold space-x-5 pt-1">
+              <a href="/privacy.html" className="underline decoration-1 underline-offset-4 text-[#475569] hover:text-[#111827] dark:text-[#CBD5E1] dark:hover:text-white">Privacy Policy</a>
+              <a href="/terms.html" className="underline decoration-1 underline-offset-4 text-[#475569] hover:text-[#111827] dark:text-[#CBD5E1] dark:hover:text-white">Terms &amp; Conditions</a>
             </p>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]/70">
+            <p className="text-xs font-medium leading-relaxed text-[#64748B] dark:text-[#94A3B8]/80 pt-1">
               © 2026 Zeenix Technologies — Innovating Beyond Limits.
             </p>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]/70">
+            <p className="text-xs font-medium leading-relaxed text-[#64748B] dark:text-[#94A3B8]/80">
               Worldwide: United States of America, United Kingdom, Canada, Australia, Brazil, Turkey.
             </p>
           </footer>
