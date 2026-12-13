@@ -70,12 +70,6 @@ export const ToolShell: React.FC<ToolShellProps> = ({
             </div>
           </div>
 
-          {tool.fileTool && (
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-[#22D3EE]/25 bg-[#22D3EE]/10 px-3.5 py-2 text-xs font-medium text-[#0E7490] dark:text-[#22D3EE] shrink-0 self-start sm:self-center">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>Files stay on your device.</span>
-            </div>
-          )}
         </div>
       </div>
 

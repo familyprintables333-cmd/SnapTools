@@ -115,7 +115,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 SnapTools puts 30 everyday PDF, Office, image, QR, text, calculator, converter, and timer tools in one place in your browser.
               </p>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                Everything runs on your device — no sign-up, no paid plans, and no server uploads.
+                SnapTools is free — no sign-up and no paid plans.
               </p>
             </>
           )}
@@ -233,7 +233,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* Legal & About */}
       <div className="rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] divide-y divide-black/8 dark:divide-white/8 overflow-hidden">
         {[
-          { id: 'privacy' as const, label: 'Privacy Policy', desc: 'Your files stay on your device', icon: Shield },
+          { id: 'privacy' as const, label: 'Privacy Policy', desc: 'How SnapTools handles your data', icon: Shield },
           { id: 'terms' as const, label: 'Terms of Use', desc: 'Free browser tools for everyday tasks', icon: FileText },
           { id: 'about' as const, label: 'About SnapTools', desc: 'Version 1.0.0', icon: Info },
         ].map((row) => {

@@ -259,7 +259,7 @@ export default function App() {
     }
   }, [recentIds]);
 
-  // Record tool in Recently Used even when opened from a direct link or hashchange
+  // Remember recently opened tools for Settings count
   useEffect(() => {
     if (!activeToolId) return;
     setRecentIds((prev) => {
@@ -409,7 +409,7 @@ export default function App() {
           className="fixed bottom-20 lg:bottom-5 left-4 z-50 inline-flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/95 px-3.5 py-2 text-xs font-semibold text-[#0B0F19] shadow-lg"
         >
           <WifiOff className="w-3.5 h-3.5" />
-          <span>You are offline — tools still work on your device</span>
+          <span>You are offline</span>
         </div>
       )}
       {/* Full-Screen Ad Modals */}
