@@ -30,7 +30,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   selectedCategory,
   onCategoryChange,
   favourites,
-  recentIds,
   onOpenTool,
   onToggleFavourite,
   onNavigateTab,
@@ -70,10 +69,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
     [favourites]
   );
 
-  const recentTools = useMemo(
-    () => recentIds.map((id) => TOOL_MAP[id]).filter(Boolean),
-    [recentIds]
-  );
 
   const isFiltering = normalizedQuery.length > 0 || selectedCategory !== 'All';
   const showGroupedByCategory = mode !== 'favourites' && !isFiltering;
@@ -99,7 +94,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 SnapTools
               </h1>
               <p className="mt-2 text-base text-[#475569] dark:text-[#94A3B8]">
-                Browse all 30 free tools — everything runs privately on your device.
+                Your free pdf editor, qr code generator and background remover in one place — turn image to pdf or jpg to pdf, compress photos with the image compressor, split pdf files, create qr code free, generate a strong password, listen with text to speech and convert measurements with the unit converter, all with no sign-up.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
@@ -118,7 +113,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
                 {mode === 'favourites'
                   ? 'Tools you saved for quick access.'
-                  : 'All 30 tools run right in your browser.'}
+                  : 'All 30 free tools in one place, from a pdf editor free to use and a qr code generator to a background remover and image compressor.'}
               </p>
             </div>
           </div>
@@ -150,7 +145,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </nav>
       )}
 
-      {/* Home Unfiltered Sections: Favourites & Recently Used */}
+      {/* Home Unfiltered Sections: Favourites */}
       {mode === 'home' && !isFiltering && (
         <>
           {favouriteTools.length > 0 && (
@@ -180,32 +175,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </section>
           )}
 
-          {recentTools.length > 0 && (
-            <section aria-labelledby="section-recent" className="space-y-3.5 sm:space-y-4">
-              <div className="flex items-baseline justify-between">
-                <h2
-                  id="section-recent"
-                  className="font-display text-lg sm:text-xl font-bold text-[#111827] dark:text-[#F8FAFC]"
-                >
-                  Recently Used
-                </h2>
-                <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
-                  Last {recentTools.length}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                {recentTools.map((tool) => (
-                  <ToolCard
-                    key={tool.id}
-                    tool={tool}
-                    isFavourite={favourites.includes(tool.id)}
-                    onOpen={onOpenTool}
-                    onToggleFavourite={onToggleFavourite}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
         </>
       )}
 
