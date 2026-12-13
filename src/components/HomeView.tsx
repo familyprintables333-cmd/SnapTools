@@ -79,17 +79,6 @@ const CATEGORY_META: Record<
   },
 };
 
-const POPULAR: { id: ToolId; label: string }[] = [
-  { id: 'pdf-editor', label: 'PDF Editor' },
-  { id: 'qr-generator', label: 'QR Code Generator' },
-  { id: 'background-remover', label: 'Background Remover' },
-  { id: 'image-to-pdf', label: 'Image to PDF' },
-  { id: 'compress-image', label: 'Image Compressor' },
-  { id: 'split-pdf', label: 'Split PDF' },
-  { id: 'password-generator', label: 'Password Generator' },
-  { id: 'unit-converter', label: 'Unit Converter' },
-];
-
 const WHY = [
   {
     icon: Sparkles,
@@ -225,67 +214,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </section>
 
-        {/* Categories overview */}
-        <section aria-labelledby="browse-categories" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 id="browse-categories" className="font-display text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F8FAFC]">
-              Browse by Category
-            </h2>
-            <button type="button" onClick={() => { onCategoryChange('All'); onNavigateTab('tools'); }} className="shrink-0 text-sm font-semibold text-[#4D7C0F] dark:text-[#C6F135] cursor-pointer">
-              See all tools
-            </button>
-          </div>
-          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categorizedSections.map(({ category, tools }) => {
-              const meta = CATEGORY_META[category];
-              const Icon = meta.icon;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => openCategory(category)}
-                  className="group rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
-                >
-                  <span className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${meta.accent}`}>
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className="mt-3 flex items-center justify-between gap-2">
-                    <span className="font-display text-base font-bold text-[#111827] dark:text-[#F8FAFC]">{category}</span>
-                    <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">{tools.length} tools</span>
-                  </span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-[#64748B] dark:text-[#94A3B8]">{meta.blurb}</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#4D7C0F] dark:text-[#C6F135]">
-                    Open tools <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Popular tools (names only) */}
-        <section aria-labelledby="popular-tools" className="rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 sm:p-6 shadow-sm">
-          <h2 id="popular-tools" className="font-display text-lg sm:text-xl font-bold text-[#111827] dark:text-[#F8FAFC]">
-            Popular Tools
-          </h2>
-          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
-            The tools people open most — tap a name to start, or browse the full list in the Tools section.
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {POPULAR.map(({ id, label }) => (
-              <li key={id}>
-                <button
-                  type="button"
-                  onClick={() => onOpenTool(id)}
-                  className="min-h-[44px] rounded-full border border-black/10 dark:border-white/10 bg-[#F6F7FB] dark:bg-[#0B0F19] px-4 py-2 text-sm font-medium text-[#111827] dark:text-[#F8FAFC] transition hover:border-[#C6F135] cursor-pointer"
-                >
-                  {label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {/* How it works */}
         <section aria-labelledby="how-it-works" className="space-y-4">
           <h2 id="how-it-works" className="font-display text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F8FAFC]">
@@ -304,6 +232,51 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* 3D illustration banner */}
+        <section aria-label="SnapTools 3D illustration" className="overflow-hidden rounded-[28px] border border-black/8 dark:border-white/8 shadow-sm">
+          <img
+            src="/snaptools-3d-banner.jpg"
+            alt="Colourful 3D illustration of SnapTools for PDFs, images, QR codes and everyday tools"
+            className="block h-auto w-full object-cover"
+            loading="lazy"
+          />
+        </section>
+
+        {/* Categories overview */}
+        <section aria-labelledby="browse-categories" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id="browse-categories" className="font-display text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F8FAFC]">
+              Browse by Category
+            </h2>
+            <button type="button" onClick={() => { onCategoryChange('All'); onNavigateTab('tools'); }} className="shrink-0 text-sm font-semibold text-[#4D7C0F] dark:text-[#C6F135] cursor-pointer">
+              See all tools
+            </button>
+          </div>
+          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {categorizedSections.map(({ category }) => {
+              const meta = CATEGORY_META[category];
+              const Icon = meta.icon;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => openCategory(category)}
+                  className="group rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+                >
+                  <span className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${meta.accent}`}>
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <span className="mt-3 block font-display text-base font-bold text-[#111827] dark:text-[#F8FAFC]">{category}</span>
+                  <span className="mt-1.5 block text-sm leading-relaxed text-[#64748B] dark:text-[#94A3B8]">{meta.blurb}</span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#4D7C0F] dark:text-[#C6F135]">
+                    Open tools <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </section>
 
         <AdBannerSlot />
