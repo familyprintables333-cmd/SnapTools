@@ -381,6 +381,14 @@ export default function App() {
               alt="Zeenix Technologies"
               className="w-11 h-11 rounded-full object-cover mx-auto mb-2.5 shadow-sm ring-1 ring-black/10 dark:ring-white/10"
             />
+            <p className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">SnapTools</p>
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
+              SnapTools is a free all-in-one tools app with 30 handy tools for PDFs, images, QR codes and everyday tasks, all in one place.
+            </p>
+            <p className="text-xs space-x-4">
+              <a href="/privacy.html" className="underline text-[#64748B] dark:text-[#94A3B8]">Privacy Policy</a>
+              <a href="/terms.html" className="underline text-[#64748B] dark:text-[#94A3B8]">Terms &amp; Conditions</a>
+            </p>
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]/70">
               © 2026 Zeenix Technologies — Innovating Beyond Limits.
             </p>

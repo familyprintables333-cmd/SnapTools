@@ -101,43 +101,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="mt-2 text-base text-[#475569] dark:text-[#94A3B8]">
                 Browse all 30 free tools — everything runs privately on your device.
               </p>
-              <p className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#0E7490] dark:text-[#22D3EE]">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>Your files stay on your device.</span>
-              </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <PWAInstallButton compact />
             </div>
           </div>
 
-          {/* Search Bar */}
-          <div className="relative mt-6">
-            <label htmlFor="snaptools-search" className="sr-only">
-              Search all 30 tools
-            </label>
-            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#64748B] dark:text-[#94A3B8]" />
-            <input
-              id="snaptools-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search all 30 tools (PDF, QR, BMI...)"
-              className={`w-full min-h-[48px] rounded-2xl border border-black/10 dark:border-white/10 bg-[#F6F7FB] dark:bg-[#0B0F19] pl-11 ${
-                searchQuery ? 'pr-11' : 'pr-4'
-              } py-3 text-sm sm:text-base text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#C6F135] transition-colors`}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC]"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
         </section>
       ) : (
         <section className="space-y-4">
@@ -154,32 +123,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          <div className="relative">
-            <label htmlFor="snaptools-directory-search" className="sr-only">
-              Filter tools
-            </label>
-            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#64748B] dark:text-[#94A3B8]" />
-            <input
-              id="snaptools-directory-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search tools by name or keyword..."
-              className={`w-full min-h-[48px] rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#151B2D] pl-11 ${
-                searchQuery ? 'pr-11' : 'pr-4'
-              } py-3 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#C6F135] transition-colors`}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                aria-label="Clear filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-[#64748B] dark:text-[#94A3B8]"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
         </section>
       )}
 

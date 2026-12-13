@@ -30,9 +30,6 @@ export const AdBannerSlot: React.FC = () => {
           <span className="rounded bg-[#C6F135] px-1.5 py-0.5 text-[10px] font-bold text-[#0B0F19] uppercase tracking-wider">
             Ad
           </span>
-          <span className="text-[10px] font-mono text-[#64748B] dark:text-[#94A3B8]">
-            AdMob {adsConfig.bannerSlotId}
-          </span>
         </div>
 
         <div className="w-full min-h-[50px] flex items-center justify-center overflow-hidden">

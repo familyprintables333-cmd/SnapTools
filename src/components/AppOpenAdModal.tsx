@@ -59,9 +59,6 @@ export const AppOpenAdModal: React.FC<AppOpenAdModalProps> = ({ isOpen, onClose 
       {/* Full-Screen Ad Body */}
       <div className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-lg mx-auto w-full">
         <div className="w-full rounded-2xl border border-white/10 bg-[#151B2D] p-6 shadow-2xl flex flex-col items-center justify-center min-h-[360px]">
-          <span className="text-[11px] font-mono text-[#94A3B8] mb-3">
-            Unit: {adsConfig.appOpenSlotId}
-          </span>
 
           {/* Ad Container for AdMob script */}
           <div className="w-full flex-1 flex flex-col items-center justify-center min-h-[220px]">

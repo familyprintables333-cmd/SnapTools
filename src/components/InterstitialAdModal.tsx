@@ -65,9 +65,6 @@ export const InterstitialAdModal: React.FC<InterstitialAdModalProps> = ({
 
         {/* Ad container */}
         <div className="w-full rounded-2xl bg-[#0B0F19] border border-white/5 p-4 flex flex-col items-center justify-center min-h-[220px]">
-          <span className="text-[10px] font-mono text-[#94A3B8] mb-2">
-            Unit: {adsConfig.interstitialSlotId}
-          </span>
           <ins
             className="adsbygoogle"
             style={{ display: 'block', width: '100%', minHeight: '160px' }}
