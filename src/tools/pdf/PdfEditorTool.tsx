@@ -749,7 +749,7 @@ export const PdfEditorTool: React.FC = () => {
             multiple={false}
             maxSizeMB={50}
             title="Drop a PDF to edit"
-            subtitle="Add text, pen drawings, highlights, shapes, pictures or signatures, and organize pages."
+            subtitle="Add text, pen drawings, highlights, shapes, pictures or signatures, and organise pages."
             validateFile={(f) => (f.type === 'application/pdf' ? null : `"${f.name}" is not a valid PDF file.`)}
             onFilesSelected={handleFilesSelected}
           />

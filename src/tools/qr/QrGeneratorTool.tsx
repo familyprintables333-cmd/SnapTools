@@ -15,7 +15,7 @@ const COLOR_PRESETS = [
 
 export const QrGeneratorTool: React.FC = () => {
   const [mode, setMode] = useState<QrMode>('url');
-  const [textValue, setTextValue] = useState('https://snaptools.app');
+  const [textValue, setTextValue] = useState('https://snaptools-rho.vercel.app');
   const [ssid, setSsid] = useState('');
   const [wifiPassword, setWifiPassword] = useState('');
   const [wifiAuth, setWifiAuth] = useState<WifiAuth>('WPA');
