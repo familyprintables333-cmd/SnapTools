@@ -24,6 +24,7 @@ export const ImageToPdfTool: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [fileName, setFileName] = useState('images');
 
   const handleFiles = async (files: File[]) => {
     setError(null);
@@ -134,7 +135,8 @@ export const ImageToPdfTool: React.FC = () => {
 
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
-      downloadBlob(blob, 'snaptools-images.pdf');
+      const safeName = fileName.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '-').trim() || 'images';
+      downloadBlob(blob, `${safeName}.pdf`);
       setSuccessMsg(`Saved PDF with ${images.length} page${images.length === 1 ? '' : 's'}.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't make the PDF.");
@@ -284,6 +286,23 @@ export const ImageToPdfTool: React.FC = () => {
                 <option value="small">Small (10 mm)</option>
                 <option value="medium">Medium (20 mm)</option>
               </select>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="pdf-file-name" className="block text-xs font-medium text-[#64748B] dark:text-[#94A3B8] mb-1.5">
+              File Name
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                id="pdf-file-name"
+                type="text"
+                value={fileName}
+                onChange={(e) => setFileName(e.target.value)}
+                placeholder="images"
+                className="w-full min-h-[44px] rounded-xl border border-black/10 dark:border-white/10 bg-[#F6F7FB] dark:bg-[#0B0F19] px-3 text-sm text-[#111827] dark:text-[#F8FAFC]"
+              />
+              <span className="text-sm text-[#64748B] dark:text-[#94A3B8]">.pdf</span>
             </div>
           </div>
 

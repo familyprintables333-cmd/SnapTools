@@ -16,6 +16,7 @@ export const MergePdfTool: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [fileName, setFileName] = useState('merged');
 
   const handleFiles = async (files: File[]) => {
     setError(null);
@@ -82,7 +83,7 @@ export const MergePdfTool: React.FC = () => {
       const outBytes = await merged.save();
       downloadBlob(
         new Blob([new Uint8Array(outBytes)], { type: 'application/pdf' }),
-        'snaptools-merged.pdf'
+        `${fileName.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '-').trim() || 'merged'}.pdf`
       );
       setSuccessMsg(`Combined ${pdfs.length} files (${totalPages} pages total).`);
     } catch (err) {
@@ -186,6 +187,23 @@ export const MergePdfTool: React.FC = () => {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div>
+            <label htmlFor="merged-file-name" className="block text-xs font-medium text-[#64748B] dark:text-[#94A3B8] mb-1.5">
+              File Name
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                id="merged-file-name"
+                type="text"
+                value={fileName}
+                onChange={(e) => setFileName(e.target.value)}
+                placeholder="merged"
+                className="w-full min-h-[44px] rounded-xl border border-black/10 dark:border-white/10 bg-[#F6F7FB] dark:bg-[#0B0F19] px-3 text-sm text-[#111827] dark:text-[#F8FAFC]"
+              />
+              <span className="text-sm text-[#64748B] dark:text-[#94A3B8]">.pdf</span>
+            </div>
           </div>
 
           {successMsg && (
