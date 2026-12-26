@@ -46,7 +46,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,mjs,woff,woff2}'],
+          globPatterns: ['assets/index-*.js', '**/*.{css,html,ico,png,svg,woff,woff2}'], runtimeCaching: [{ urlPattern: /\/assets\/.*\.js$/, handler: 'CacheFirst', options: { cacheName: 'snaptools-tool-chunks', expiration: { maxEntries: 80, maxAgeSeconds: 2592000 } } }],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
             {

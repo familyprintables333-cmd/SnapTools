@@ -25,7 +25,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
   return (
     <div
       onClick={() => onOpen(tool.id)}
-      className="group relative min-w-0 flex flex-col justify-between rounded-[18px] sm:rounded-[22px] border border-black/8 dark:border-white/8 bg-white/90 dark:bg-[#151B2D]/90 backdrop-blur-md p-3.5 sm:p-5 transition-all duration-150 hover:border-[#C6F135]/50 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+      className="group relative min-w-0 flex flex-col justify-between rounded-[18px] sm:rounded-[22px] border border-black/8 dark:border-white/8 bg-white/90 dark:bg-[#151B2D]/90 p-3.5 sm:p-5 transition-all duration-150 hover:border-[#C6F135]/50 hover:-translate-y-0.5 shadow-sm cursor-pointer"
     >
       <div className="flex items-start justify-between gap-2">
         <button

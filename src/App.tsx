@@ -12,48 +12,48 @@ import { AppOpenAdModal } from './components/AppOpenAdModal';
 import { InterstitialAdModal } from './components/InterstitialAdModal';
 
 // PDF & Documents
-import { ImageToPdfTool } from './tools/pdf/ImageToPdfTool';
-import { MergePdfTool } from './tools/pdf/MergePdfTool';
-import { SplitPdfTool } from './tools/pdf/SplitPdfTool';
-import { PdfToImagesTool } from './tools/pdf/PdfToImagesTool';
-import { WordToPdfTool } from './tools/pdf/WordToPdfTool';
-import { ExcelToPdfTool } from './tools/pdf/ExcelToPdfTool';
-import { PptxToPdfTool } from './tools/pdf/PptxToPdfTool';
-import { PdfEditorTool } from './tools/pdf/PdfEditorTool';
+const ImageToPdfTool = React.lazy(() => import('./tools/pdf/ImageToPdfTool').then((m) => ({ default: m.ImageToPdfTool })));
+const MergePdfTool = React.lazy(() => import('./tools/pdf/MergePdfTool').then((m) => ({ default: m.MergePdfTool })));
+const SplitPdfTool = React.lazy(() => import('./tools/pdf/SplitPdfTool').then((m) => ({ default: m.SplitPdfTool })));
+const PdfToImagesTool = React.lazy(() => import('./tools/pdf/PdfToImagesTool').then((m) => ({ default: m.PdfToImagesTool })));
+const WordToPdfTool = React.lazy(() => import('./tools/pdf/WordToPdfTool').then((m) => ({ default: m.WordToPdfTool })));
+const ExcelToPdfTool = React.lazy(() => import('./tools/pdf/ExcelToPdfTool').then((m) => ({ default: m.ExcelToPdfTool })));
+const PptxToPdfTool = React.lazy(() => import('./tools/pdf/PptxToPdfTool').then((m) => ({ default: m.PptxToPdfTool })));
+const PdfEditorTool = React.lazy(() => import('./tools/pdf/PdfEditorTool').then((m) => ({ default: m.PdfEditorTool })));
 
 // Image
-import { CompressImageTool } from './tools/image/CompressImageTool';
-import { ResizeImageTool } from './tools/image/ResizeImageTool';
-import { ConvertImageTool } from './tools/image/ConvertImageTool';
-import { RotateFlipTool } from './tools/image/RotateFlipTool';
-import { PhotoEditorTool } from './tools/image/PhotoEditorTool';
-import { BackgroundRemoverTool } from './tools/image/BackgroundRemoverTool';
-import { PictureToLogoTool } from './tools/image/PictureToLogoTool';
+const CompressImageTool = React.lazy(() => import('./tools/image/CompressImageTool').then((m) => ({ default: m.CompressImageTool })));
+const ResizeImageTool = React.lazy(() => import('./tools/image/ResizeImageTool').then((m) => ({ default: m.ResizeImageTool })));
+const ConvertImageTool = React.lazy(() => import('./tools/image/ConvertImageTool').then((m) => ({ default: m.ConvertImageTool })));
+const RotateFlipTool = React.lazy(() => import('./tools/image/RotateFlipTool').then((m) => ({ default: m.RotateFlipTool })));
+const PhotoEditorTool = React.lazy(() => import('./tools/image/PhotoEditorTool').then((m) => ({ default: m.PhotoEditorTool })));
+const BackgroundRemoverTool = React.lazy(() => import('./tools/image/BackgroundRemoverTool').then((m) => ({ default: m.BackgroundRemoverTool })));
+const PictureToLogoTool = React.lazy(() => import('./tools/image/PictureToLogoTool').then((m) => ({ default: m.PictureToLogoTool })));
 
 // QR & Codes
-import { QrGeneratorTool } from './tools/qr/QrGeneratorTool';
-import { QrScannerTool } from './tools/qr/QrScannerTool';
+const QrGeneratorTool = React.lazy(() => import('./tools/qr/QrGeneratorTool').then((m) => ({ default: m.QrGeneratorTool })));
+const QrScannerTool = React.lazy(() => import('./tools/qr/QrScannerTool').then((m) => ({ default: m.QrScannerTool })));
 
 // Text
-import { WordCounterTool } from './tools/text/WordCounterTool';
-import { CaseConverterTool } from './tools/text/CaseConverterTool';
-import { TextCleanerTool } from './tools/text/TextCleanerTool';
+const WordCounterTool = React.lazy(() => import('./tools/text/WordCounterTool').then((m) => ({ default: m.WordCounterTool })));
+const CaseConverterTool = React.lazy(() => import('./tools/text/CaseConverterTool').then((m) => ({ default: m.CaseConverterTool })));
+const TextCleanerTool = React.lazy(() => import('./tools/text/TextCleanerTool').then((m) => ({ default: m.TextCleanerTool })));
 
 // Calculators
-import { PercentageCalculatorTool } from './tools/calculators/PercentageCalculatorTool';
-import { AgeCalculatorTool } from './tools/calculators/AgeCalculatorTool';
-import { BmiCalculatorTool } from './tools/calculators/BmiCalculatorTool';
-import { LoanEmiTool } from './tools/calculators/LoanEmiTool';
-import { DiscountCalculatorTool } from './tools/calculators/DiscountCalculatorTool';
+const PercentageCalculatorTool = React.lazy(() => import('./tools/calculators/PercentageCalculatorTool').then((m) => ({ default: m.PercentageCalculatorTool })));
+const AgeCalculatorTool = React.lazy(() => import('./tools/calculators/AgeCalculatorTool').then((m) => ({ default: m.AgeCalculatorTool })));
+const BmiCalculatorTool = React.lazy(() => import('./tools/calculators/BmiCalculatorTool').then((m) => ({ default: m.BmiCalculatorTool })));
+const LoanEmiTool = React.lazy(() => import('./tools/calculators/LoanEmiTool').then((m) => ({ default: m.LoanEmiTool })));
+const DiscountCalculatorTool = React.lazy(() => import('./tools/calculators/DiscountCalculatorTool').then((m) => ({ default: m.DiscountCalculatorTool })));
 
 // Generators
-import { UnitConverterTool } from './tools/generators/UnitConverterTool';
-import { PasswordGeneratorTool } from './tools/generators/PasswordGeneratorTool';
-import { ColorPaletteTool } from './tools/generators/ColorPaletteTool';
+const UnitConverterTool = React.lazy(() => import('./tools/generators/UnitConverterTool').then((m) => ({ default: m.UnitConverterTool })));
+const PasswordGeneratorTool = React.lazy(() => import('./tools/generators/PasswordGeneratorTool').then((m) => ({ default: m.PasswordGeneratorTool })));
+const ColorPaletteTool = React.lazy(() => import('./tools/generators/ColorPaletteTool').then((m) => ({ default: m.ColorPaletteTool })));
 
 // Daily
-import { StopwatchTimerTool } from './tools/daily/StopwatchTimerTool';
-import { FocusTimerTool } from './tools/daily/FocusTimerTool';
+const StopwatchTimerTool = React.lazy(() => import('./tools/daily/StopwatchTimerTool').then((m) => ({ default: m.StopwatchTimerTool })));
+const FocusTimerTool = React.lazy(() => import('./tools/daily/FocusTimerTool').then((m) => ({ default: m.FocusTimerTool })));
 
 const STORAGE_THEME = 'snaptools_theme';
 const STORAGE_FAVS = 'snaptools_favourites';
@@ -348,7 +348,7 @@ export default function App() {
               onToggleFavourite={() => toggleFavourite(activeTool.id)}
               onBack={closeTool}
             >
-              {renderToolComponent(activeTool.id)}
+              <React.Suspense fallback={<p className="py-10 text-center text-sm text-[#64748B]">Loading tool…</p>}>{renderToolComponent(activeTool.id)}</React.Suspense>
             </ToolShell>
           ) : activeTab === 'settings' ? (
             <SettingsView
