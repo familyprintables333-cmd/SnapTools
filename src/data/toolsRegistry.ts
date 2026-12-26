@@ -16,7 +16,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'image-to-pdf',
     name: 'Image to PDF',
-    description: 'Turn JPG, PNG, or WebP photos into a PDF with custom page sizes.',
+    description: 'Convert JPG, PNG or WebP photos into a polished PDF with smart page-size controls.',
     category: 'PDF & Documents',
     popular: true,
     fileTool: true,
@@ -26,7 +26,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'merge-pdf',
     name: 'Merge PDF',
-    description: 'Combine multiple PDF files in the order you want.',
+    description: 'Merge PDF files into one document, arranged exactly the way you want.',
     category: 'PDF & Documents',
     popular: true,
     fileTool: true,
@@ -82,7 +82,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'pdf-editor',
     name: 'PDF Editor',
-    description: 'Add text, draw, highlight, insert shapes, fill forms, and rearrange pages directly in your browser.',
+    description: 'Edit PDFs in your browser with text, drawing, highlights, shapes, forms and page tools.',
     category: 'PDF & Documents',
     popular: true,
     fileTool: true,
@@ -94,7 +94,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'compress-image',
     name: 'Compress Image',
-    description: 'Make image files smaller and compare the size live.',
+    description: 'Compress images in seconds and compare the new file size live.',
     category: 'Image',
     popular: true,
     fileTool: true,
@@ -131,7 +131,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'photo-editor',
     name: 'Photo Editor',
-    description: 'Crop, rotate, adjust light and colour, and add photo filters.',
+    description: 'Edit photos with crop, rotation, light, colour and filter controls.',
     category: 'Image',
     popular: true,
     fileTool: true,
@@ -141,7 +141,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'background-remover',
     name: 'Background Remover',
-    description: 'Cut out photo backgrounds and download a transparent PNG.',
+    description: 'Use smart AI to remove photo backgrounds and download a transparent PNG.',
     category: 'Image',
     popular: true,
     fileTool: true,
@@ -162,7 +162,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'qr-generator',
     name: 'QR Code Generator',
-    description: 'Make QR codes for links, plain text, or Wi-Fi networks.',
+    description: 'Generate QR codes for links, text or Wi-Fi, ready to print or share.',
     category: 'QR & Codes',
     popular: true,
     accent: 'lime',
@@ -233,7 +233,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'loan-emi',
     name: 'Loan / EMI Calculator',
-    description: 'Work out monthly loan payments, total interest, and total cost.',
+    description: 'Estimate monthly loan payments, total interest and overall cost in seconds.',
     category: 'Calculators',
     popular: true,
     accent: 'violet',
@@ -261,7 +261,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'password-generator',
     name: 'Password Generator',
-    description: 'Create random passwords with custom rules and a strength check.',
+    description: 'Generate strong passwords with smart rules and an instant strength check.',
     category: 'Generators',
     popular: true,
     accent: 'lime',

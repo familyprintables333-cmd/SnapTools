@@ -383,7 +383,7 @@ export default function App() {
             />
             <p className="font-display text-base font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">SnapTools</p>
             <p className="text-[13px] font-medium leading-relaxed text-[#64748B] dark:text-[#94A3B8] max-w-md mx-auto">
-              SnapTools is a free all-in-one tools app with 30 handy tools for PDFs, images, QR codes and everyday tasks, all in one place.
+              SnapTools is a free all-in-one tools app with 30 smart tools for PDFs, images, QR codes and everyday tasks, all in one place.
             </p>
             <p className="font-display text-[13px] font-semibold space-x-5 pt-1">
               <a href="/privacy.html" className="underline decoration-1 underline-offset-4 text-[#475569] hover:text-[#111827] dark:text-[#CBD5E1] dark:hover:text-white">Privacy Policy</a>

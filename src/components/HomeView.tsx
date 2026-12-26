@@ -107,9 +107,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
               SnapTools — 30 Free Tools, One Simple App
             </h1>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-              SnapTools brings your everyday essentials together: a free pdf editor and qr code
+              SnapTools puts a modern digital toolkit in your pocket: a free pdf editor and qr code
               generator, a background remover and image compressor for photos, image to pdf and
-              jpg to pdf converters, a split pdf tool, a secure password generator and a handy
+              jpg to pdf converters, a split pdf tool, a secure password generator and a smart
               unit converter — all free, with no sign-up, for students, offices and creators
               everywhere.
             </p>
@@ -206,7 +206,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             {mode === 'favourites'
               ? 'Tools you saved for quick access.'
-              : 'All 30 free tools in one place, from a pdf editor free to use and a qr code generator to a background remover and image compressor.'}
+              : 'Explore 30 smart tools in one place, from a free PDF editor and QR code generator to an AI-powered background remover and a fast image compressor, all ready right in your browser.'}
           </p>
         </div>
       </section>
