@@ -72,7 +72,7 @@ export const DesktopRail: React.FC<NavigationProps> = ({
                 </span>
                 {item.id === 'favourites' && favouritesCount > 0 && (
                   <span
-                    className={`text-xs font-mono ${
+                    className={`text-xs ${
                       active ? 'text-[#0B0F19]' : 'text-[#64748B] dark:text-[#94A3B8]'
                     }`}
                   >

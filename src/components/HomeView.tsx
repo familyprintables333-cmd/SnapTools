@@ -1,17 +1,10 @@
 import React, { useMemo } from 'react';
 import {
   ArrowRight,
-  Calculator,
-  CalendarClock,
-  FileText,
   Heart,
-  Image as ImageIcon,
-  KeyRound,
   LayoutGrid,
   MousePointerClick,
-  QrCode,
   Sparkles,
-  Type,
   Wand2,
   Zap,
 } from 'lucide-react';
@@ -38,69 +31,28 @@ const ORDERED_CATEGORIES = CATEGORIES.filter(
   (c): c is ToolCategory => c !== 'All'
 );
 
-const CATEGORY_META: Record<
-  ToolCategory,
-  { icon: React.ElementType; blurb: string; accent: string }
-> = {
-  'PDF & Documents': {
-    icon: FileText,
-    blurb: 'Edit, merge and split PDF files, or turn image to pdf and jpg to pdf in seconds.',
-    accent: 'bg-[#FF6B6B]/15 text-[#E5484D] dark:text-[#FF8A8A]',
-  },
-  Image: {
-    icon: ImageIcon,
-    blurb: 'Use the image compressor and background remover to polish photos for work and social media.',
-    accent: 'bg-[#7C5CFF]/15 text-[#6D4BD8] dark:text-[#A78BFA]',
-  },
-  'QR & Codes': {
-    icon: QrCode,
-    blurb: 'Create qr code free with our qr code generator, then scan codes with your camera.',
-    accent: 'bg-[#22D3EE]/15 text-[#0E7490] dark:text-[#67E8F9]',
-  },
-  Text: {
-    icon: Type,
-    blurb: 'Count words, change letter case and clean up messy text for study and office work.',
-    accent: 'bg-[#C6F135]/20 text-[#4D7C0F] dark:text-[#C6F135]',
-  },
-  Calculators: {
-    icon: Calculator,
-    blurb: 'Quick percentage, age, BMI, loan and discount calculators for everyday decisions.',
-    accent: 'bg-[#FFD166]/20 text-[#B45309] dark:text-[#FFD166]',
-  },
-  Generators: {
-    icon: KeyRound,
-    blurb: 'A strong password generator, unit converter and colour palette maker in one tap.',
-    accent: 'bg-[#2EC4B6]/15 text-[#0F766E] dark:text-[#5EEAD4]',
-  },
-  Daily: {
-    icon: CalendarClock,
-    blurb: 'A stopwatch, timer and focus timer to keep your day on track.',
-    accent: 'bg-[#F472B6]/15 text-[#BE185D] dark:text-[#F9A8D4]',
-  },
-};
-
 const WHY = [
   {
     icon: Sparkles,
     title: 'Free, no sign-up',
-    text: 'Open SnapTools and start straight away. Every one of the 30 tools is free to use, with no account and no payment.',
+    text: 'Open SnapTools and start straight away. Every one of the 30 tools is free to use, with no account and no payment. There is nothing to install and no trial that runs out halfway through a job. Whether you need to merge PDF files for work, make a QR code for a poster, or check a loan payment at home, you can open the tool, do the task, and get on with your day.',
   },
   {
     icon: LayoutGrid,
     title: 'Everything in one place',
-    text: 'PDFs, images, QR codes, calculators and daily helpers live together, so you never need five different apps.',
+    text: 'PDFs, images, QR codes, calculators and daily helpers live together, so you never need five different apps. Edit a PDF in the morning, compress an image for an email at lunch, then count the words in a document later on, all from the same place. Your recent tools stay close at hand, which saves hunting through bookmarks when the same job comes up again.',
   },
   {
     icon: Heart,
     title: 'Made for your phone',
-    text: 'Big, clear buttons, fast loading and a Favourites tab to pin the tools you reach for most.',
+    text: 'Big, clear buttons, fast loading and a Favourites tab to pin the tools you reach for most. Pages stay readable on a small screen, so removing a background from a photo or scanning a document does not turn into a struggle with tiny controls. Save the tools you use every week and they will be waiting for you next time you open the app.',
   },
 ];
 
 const STEPS = [
-  { icon: LayoutGrid, title: 'Pick a category', text: 'Choose PDFs, images, QR codes and more from the cards below.' },
-  { icon: MousePointerClick, title: 'Open your tool', text: 'Tap a tool in the Tools section and add your file or type your text.' },
-  { icon: Zap, title: 'Download your result', text: 'Save the finished file or copy the result in a couple of taps.' },
+  { icon: LayoutGrid, title: 'Find your tool', text: 'Head to the Tools section and look through the groups, from PDF documents and images to QR codes and calculators. If you already know what you need, the search box at the top takes you there in seconds, and Favourites keeps your regular tools one tap away.' },
+  { icon: MousePointerClick, title: 'Open your tool', text: 'Tap a tool in the Tools section and add your file or type your text. Each tool keeps its options on one simple screen, so you can split a PDF, resize a photo, or generate a strong password without digging through menus. Change a setting and you can see the result before you save anything.' },
+  { icon: Zap, title: 'Download your result', text: 'Save the finished file or copy the result in a couple of taps. Download the edited PDF, share the image you cleaned up, or paste the text wherever it needs to go. If you are not happy with the first try, go back, adjust the options, and make a fresh copy in moments.' },
 ];
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -139,11 +91,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
       })),
     []
   );
-
-  const openCategory = (category: ToolCategory) => {
-    onCategoryChange(category);
-    onNavigateTab('tools');
-  };
 
   /* ------------------------------ HOME / FRONT ------------------------------ */
   if (mode === 'home') {
@@ -244,41 +191,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
           />
         </section>
 
-        {/* Categories overview */}
-        <section aria-labelledby="browse-categories" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 id="browse-categories" className="font-display text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F8FAFC]">
-              Browse by Category
-            </h2>
-            <button type="button" onClick={() => { onCategoryChange('All'); onNavigateTab('tools'); }} className="shrink-0 text-sm font-semibold text-[#4D7C0F] dark:text-[#C6F135] cursor-pointer">
-              See all tools
-            </button>
-          </div>
-          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categorizedSections.map(({ category }) => {
-              const meta = CATEGORY_META[category];
-              const Icon = meta.icon;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => openCategory(category)}
-                  className="group rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
-                >
-                  <span className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${meta.accent}`}>
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className="mt-3 block font-display text-base font-bold text-[#111827] dark:text-[#F8FAFC]">{category}</span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-[#64748B] dark:text-[#94A3B8]">{meta.blurb}</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#4D7C0F] dark:text-[#C6F135]">
-                    Open tools <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
         <AdBannerSlot />
       </div>
     );
@@ -303,29 +215,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {mode === 'tools' && (
-        <nav aria-label="Tool categories" className="flex items-center gap-2 overflow-x-auto pb-1">
-          {CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => onCategoryChange(category)}
-                aria-pressed={active}
-                className={`min-h-[44px] px-4 py-2 rounded-2xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active
-                    ? 'bg-[#C6F135] text-[#0B0F19] font-semibold shadow-sm'
-                    : 'border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] text-[#475569] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F8FAFC] hover:border-black/20 dark:hover:border-white/20'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </nav>
-      )}
-
       {showGroupedByCategory ? (
         <div className="space-y-8">
           {categorizedSections.map(({ category, slug, tools }) => (
@@ -347,7 +236,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <h2 id="section-all-tools" className="font-display text-lg sm:text-xl font-bold text-[#111827] dark:text-[#F8FAFC]">
               {mode === 'favourites' ? 'Saved Tools' : normalizedQuery ? `Matching Tools (${filteredTools.length})` : selectedCategory}
             </h2>
-            <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
               {filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'}
             </span>
           </div>
@@ -365,7 +254,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="mt-1.5 text-sm text-[#64748B] dark:text-[#94A3B8]">
                 {mode === 'favourites' && favourites.length === 0
                   ? 'Tap the heart on any tool card to pin it here.'
-                  : 'Try another search word or clear the category filter.'}
+                  : 'Try another search word, or clear the search to see every tool again.'}
               </p>
               <div className="mt-5 flex justify-center gap-3">
                 {mode === 'favourites' && favourites.length === 0 ? (

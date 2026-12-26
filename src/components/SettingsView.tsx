@@ -106,7 +106,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <h1 className="font-display text-2xl font-bold text-[#111827] dark:text-[#F8FAFC]">
                     SnapTools
                   </h1>
-                  <p className="text-xs font-mono text-[#3F6212] dark:text-[#C6F135]">
+                  <p className="text-xs text-[#3F6212] dark:text-[#C6F135]">
                     Version 1.0.0
                   </p>
                 </div>
@@ -179,7 +179,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <p className="font-display font-semibold text-[#111827] dark:text-[#F8FAFC]">
                 Saved Tools
               </p>
-              <p className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 {favouritesCount} tool{favouritesCount === 1 ? '' : 's'} saved
               </p>
             </div>
@@ -207,7 +207,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <p className="font-display font-semibold text-[#111827] dark:text-[#F8FAFC]">
                 Recent Tools
               </p>
-              <p className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 {recentCount} tool{recentCount === 1 ? '' : 's'} in history
               </p>
             </div>
