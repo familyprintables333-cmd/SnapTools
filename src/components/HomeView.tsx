@@ -5,7 +5,6 @@ import {
   LayoutGrid,
   MousePointerClick,
   Sparkles,
-  Wand2,
   Zap,
 } from 'lucide-react';
 import { CATEGORIES, TOOLS_REGISTRY } from '../data/toolsRegistry';
@@ -104,9 +103,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br from-[#C6F135]/25 via-[#7C5CFF]/15 to-transparent blur-2xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -left-20 -bottom-28 h-64 w-64 rounded-full bg-gradient-to-tr from-[#22D3EE]/20 to-transparent blur-2xl" />
           <div className="relative max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[#C6F135]/25 dark:bg-[#C6F135]/15 px-3 py-1 text-xs font-semibold text-[#3F6212] dark:text-[#C6F135]">
-              <Wand2 className="w-3.5 h-3.5" /> 30 free tools · No sign-up
-            </p>
             <h1 className="mt-4 font-display text-3xl sm:text-5xl font-extrabold text-[#111827] dark:text-[#F8FAFC] tracking-tight text-balance">
               SnapTools — 30 Free Tools, One Simple App
             </h1>
