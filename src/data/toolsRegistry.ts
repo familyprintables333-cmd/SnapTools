@@ -141,7 +141,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'background-remover',
     name: 'Background Remover',
-    description: 'Use smart AI to remove photo backgrounds and download a transparent PNG.',
+    description: 'Remove photo backgrounds with smart technology and download a transparent PNG.',
     category: 'Image',
     popular: true,
     fileTool: true,

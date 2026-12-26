@@ -206,7 +206,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             {mode === 'favourites'
               ? 'Tools you saved for quick access.'
-              : 'Explore 30 smart tools in one place, from a free PDF editor and QR code generator to an AI-powered background remover and a fast image compressor, all ready right in your browser.'}
+              : 'Explore 30 smart tools in one place, from a free PDF editor and QR code generator to a smart background remover and a fast image compressor, all ready right in your browser.'}
           </p>
         </div>
       </section>
