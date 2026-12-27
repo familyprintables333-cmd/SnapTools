@@ -75,7 +75,7 @@ export const ToolShell: React.FC<ToolShellProps> = ({
 
       {/* Main Tool Workspace */}
       <section aria-label={tool.name} className="space-y-6">
-        {children}
+        {children} {(tool.id === 'loan-emi' || tool.id === 'bmi-calculator' || tool.id === 'age-calculator' || tool.id === 'percentage-calculator' || tool.id === 'discount-calculator') && (<p className="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">For estimate only. Not medical or financial advice. Loan results assume the interest rate and term you enter stay fixed and exclude fees, taxes and insurance unless you include them in the amount.</p>)} {tool.id === 'background-remover' && (<p className="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Background removal results may not be perfect. Please check edges, hair and transparent areas before using the image.</p>)}
       </section>
 
       {/* Reserved Slim Footer Banner Space */}
