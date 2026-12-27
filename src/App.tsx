@@ -74,9 +74,9 @@ export function parseToolFromLocation(): ToolId | null {
   if (typeof window === 'undefined') return null;
 
   try {
-    // 1. Search Query Parameters (e.g. ?tool=xyz or ?appParams=tool=xyz)
+    // 1. Search Query Parameters
     const searchParams = new URLSearchParams(window.location.search);
-    const directTool = searchParams.get('tool');
+    const hashFirst = window.location.hash.replace(/^#/, ''); if (hashFirst.startsWith('tool=')) { const c = hashFirst.slice(5) as ToolId; if (TOOL_MAP[c]) return c; } const directTool = searchParams.get('tool');
     if (directTool && TOOL_MAP[directTool as ToolId]) {
       return directTool as ToolId;
     }
