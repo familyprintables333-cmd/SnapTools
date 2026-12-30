@@ -66,7 +66,7 @@ export const BmiCalculatorTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <p className="text-xs text-[var(--text-secondary)]">For estimate only. Not medical advice.</p>
+      <p className="text-xs text-slate-300">For estimate only. Not medical advice.</p>
       <div className="rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 sm:p-6 space-y-5">
         <div className="inline-flex rounded-2xl bg-[#F6F7FB] dark:bg-[#0B0F19] p-1 border border-black/8 dark:border-white/8">
           <button

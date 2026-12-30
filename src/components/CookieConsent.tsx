@@ -36,11 +36,11 @@ export const CookieConsent: React.FC = () => {
     if (choice === 'accepted') loadAdSense();
   };
   if (!visible) return null;
-  const btn = 'flex-1 rounded-xl px-4 py-3 text-sm font-semibold border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]';
+  const btn = 'flex-1 rounded-xl px-4 py-3 text-sm font-semibold border border-slate-700 bg-slate-900 text-slate-100';
   return (
-    <div role="dialog" aria-label="Cookie choices" className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-4 shadow-xl">
-      <p className="text-sm font-semibold text-[var(--text-primary)]">Cookie choices</p>
-      <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">SnapTools uses essential local storage for settings. With your permission, Google AdSense may also use cookies and similar technologies for ads and measurement. Refusing does not block any tool. Your choice is remembered for 6 months and can be changed in Settings. <a className="underline" href="/privacy.html">Privacy Policy</a></p>
+    <div role="dialog" aria-label="Cookie choices" className="fixed inset-x-3 bottom-24 z-[90] mx-auto max-w-xl rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl">
+      <p className="text-sm font-semibold text-slate-100">Cookie choices</p>
+      <p className="mt-1 text-xs leading-relaxed text-slate-300">SnapTools uses essential local storage for settings. With your permission, Google AdSense may also use cookies and similar technologies for ads and measurement. Refusing does not block any tool. Your choice is remembered for 6 months and can be changed in Settings. <a className="underline" href="/privacy.html">Privacy Policy</a></p>
       <div className="mt-3 flex gap-3">
         <button type="button" className={btn} onClick={() => choose('refused')}>Refuse</button>
         <button type="button" className={btn} onClick={() => choose('accepted')}>Accept</button>

@@ -149,7 +149,7 @@ export const UnitConverterTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <p className="text-xs text-[var(--text-secondary)]">For estimate only. Check important conversions against an authoritative source. Not medical or financial advice.</p>
+      <p className="text-xs text-slate-300">For estimate only. Check important conversions against an authoritative source. Not medical or financial advice.</p>
       {/* Category Tabs */}
       <div className="flex flex-wrap gap-2">
         {(Object.keys(UNIT_GROUPS) as UnitCategory[]).map((cat) => (

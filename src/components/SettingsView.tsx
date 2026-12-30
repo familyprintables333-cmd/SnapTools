@@ -71,7 +71,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </h2>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                 SnapTools saves your theme choice, favorites, recents and cookie choice in local storage until you clear site data; the cookie choice is asked again after 6 months. On the website, Google AdSense loads only if you accept cookies and may then use cookies and similar technologies for ads and measurement. In the Android app, Google AdMob may show App Open and Interstitial ads (no Rewarded ads). SnapTools does not request precise GPS location; ad partners may infer approximate location from IP address or device signals. See the Privacy Policy for retention details.
-              </p><button type="button" className="mt-3 rounded-xl border border-[var(--border)] px-4 py-2 text-sm font-semibold" onClick={() => window.dispatchEvent(new Event('snaptools:cookie-reset'))}>Change cookie choices</button>
+              </p><button type="button" className="mt-3 rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold" onClick={() => window.dispatchEvent(new Event('snaptools:cookie-reset'))}>Change cookie choices</button>
             </>
           )}
 
