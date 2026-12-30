@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Download, Loader2, Sparkles } from 'lucide-react';
+import { Download, Loader2, Eraser } from 'lucide-react';
 import { FileDropZone } from '../../components/FileDropZone';
 import { removeBackgroundAuto, removeBackgroundCleanBackdrop } from '../../utils/bgRemoval';
 import {
@@ -340,7 +340,7 @@ export const PictureToLogoTool: React.FC = () => {
                     onClick={() => handleCleanBackground()}
                     className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#7C5CFF] text-white text-xs font-semibold hover:brightness-110 disabled:opacity-60 cursor-pointer"
                   >
-                    {isCleaning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                    {isCleaning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Eraser className="w-3.5 h-3.5" />}
                     <span>{isCleaning ? 'Cleaning...' : 'Apply Cleanup'}</span>
                   </button>
                 </div>
