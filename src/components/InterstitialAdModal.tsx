@@ -74,7 +74,7 @@ export const InterstitialAdModal: React.FC<InterstitialAdModalProps> = ({
             data-full-width-responsive="true"
           />
           <p className="mt-3 text-xs text-[#94A3B8] text-center">
-            SnapTools stays 100% free with non-intrusive sponsor ads.
+            SnapTools stays 100% free with ads.
           </p>
         </div>
 

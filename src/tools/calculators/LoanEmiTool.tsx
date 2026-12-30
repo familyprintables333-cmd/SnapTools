@@ -72,6 +72,7 @@ export const LoanEmiTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <p className="text-xs text-[var(--text-secondary)]">For estimate only. Actual rates, fees and terms may differ. Not financial advice.</p>
       <div className="rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 sm:p-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>

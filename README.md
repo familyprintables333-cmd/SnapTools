@@ -2,9 +2,9 @@
 
 Everyday browser tools for files, images, text, numbers, and timers.
 
-SnapTools includes 29 tools that run directly in your browser. Your files stay on your device—there is no account, no database, and no server upload required.
+SnapTools includes 30 tools that run directly in your browser. Most tools process files on your device and no account is required. Ads and first-time downloads use the internet; see the Privacy Policy.
 
-## Tools (29)
+## Tools (30)
 
 ### PDF & Documents
 1. **Image to PDF** — Turn JPG, PNG, or WebP pictures into a single PDF.
@@ -47,7 +47,7 @@ SnapTools includes 29 tools that run directly in your browser. Your files stay o
 
 ### Daily
 28. **Stopwatch & Timer** — Track lap times with a stopwatch or set a countdown timer.
-29. **Focus Timer** — Run 25-minute work sessions with short and long breaks.
+30. **PDF Editor** — Edit PDF pages and text in your browser.
 
 ## Development
 

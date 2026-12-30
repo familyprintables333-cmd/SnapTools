@@ -88,6 +88,7 @@ export const BackgroundRemoverTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-4 text-sm text-[var(--text-secondary)]"><strong className="text-[var(--text-primary)]">First use downloads an AI model.</strong> Before processing starts, your browser downloads a large model file (tens of megabytes; about 40-90 MB depending on device and browser), so internet is required and mobile data charges may apply. The model is then cached in your browser for later use where possible; clearing site data or cache means it will download again. Your image is processed on your device after the model loads.</div>
       <FileDropZone
         accept="image/*"
         multiple={false}

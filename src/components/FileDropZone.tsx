@@ -110,7 +110,8 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
         <p className="font-display text-base font-semibold text-[#111827] dark:text-[#F8FAFC]">
           {title}
         </p>
-        <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">{subtitle} Max {maxSizeMB} MB per file.</p>
+        <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">{subtitle}</p>
+        <p className="mt-1 text-xs font-semibold text-[var(--text-secondary)]">Maximum file size: {maxSizeMB} MB per file. Larger files will be rejected.</p>
         <div className="mt-4 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#C6F135] text-[#0B0F19] text-sm font-semibold shadow-sm transition-transform group-hover:scale-[1.01]">
           {multiple ? 'Choose Files' : 'Choose File'}
         </div>

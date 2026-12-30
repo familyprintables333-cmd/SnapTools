@@ -10,6 +10,7 @@ import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { adService, notifyAdEvent } from './services/adService';
 import { AppOpenAdModal } from './components/AppOpenAdModal';
 import { InterstitialAdModal } from './components/InterstitialAdModal';
+import { CookieConsent } from './components/CookieConsent';
 
 // PDF & Documents
 const ImageToPdfTool = React.lazy(() => import('./tools/pdf/ImageToPdfTool').then((m) => ({ default: m.ImageToPdfTool })));
@@ -409,7 +410,7 @@ export default function App() {
           className="fixed bottom-20 lg:bottom-5 left-4 z-50 inline-flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/95 px-3.5 py-2 text-xs font-semibold text-[#0B0F19] shadow-lg"
         >
           <WifiOff className="w-3.5 h-3.5" />
-          <span>You are offline</span>
+          <span>You are offline. Previously loaded tools may still work; ads, updates and first-time downloads need internet.</span>
         </div>
       )}
       {/* Full-Screen Ad Modals */}
@@ -417,6 +418,7 @@ export default function App() {
         isOpen={adState.showAppOpen}
         onClose={() => adService.closeAppOpen()}
       />
+      <CookieConsent />
       <InterstitialAdModal
         isOpen={adState.showInterstitial}
         onClose={() => adService.closeInterstitial()}

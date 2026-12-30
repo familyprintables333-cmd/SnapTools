@@ -33,6 +33,7 @@ export const PercentageCalculatorTool: React.FC = () => {
 
   return (
     <div className="space-y-5">
+      <p className="text-xs text-[var(--text-secondary)]">For estimate only. Not medical or financial advice.</p>
       {/* Card 1: What is X% of Y */}
       <div className="rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] p-5 sm:p-6 space-y-4">
         <h2 className="font-display text-base font-bold text-[#111827] dark:text-[#F8FAFC]">

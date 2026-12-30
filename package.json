@@ -12,7 +12,6 @@
     "prebuild": "node scripts/decode-assets.mjs"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
     "@imgly/background-removal": "^1.7.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/qrcode": "^1.5.6",
