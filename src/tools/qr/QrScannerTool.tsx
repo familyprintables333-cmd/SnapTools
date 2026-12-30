@@ -139,7 +139,7 @@ export const QrScannerTool: React.FC = () => {
     setScanResult(null);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setError("Your browser doesn't support camera scanning here. Upload an image instead.");
+      setError("Camera scanning isn't available here. Upload an image instead.");
       return;
     }
 
