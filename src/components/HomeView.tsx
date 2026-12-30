@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
 import {
   ArrowRight,
-  Heart,
+  Smartphone,
   LayoutGrid,
   MousePointerClick,
-  Sparkles,
+  BadgeCheck,
   Zap,
 } from 'lucide-react';
 import { CATEGORIES, TOOLS_REGISTRY } from '../data/toolsRegistry';
@@ -32,7 +32,7 @@ const ORDERED_CATEGORIES = CATEGORIES.filter(
 
 const WHY = [
   {
-    icon: Sparkles,
+    icon: BadgeCheck,
     title: 'Free, no sign-up',
     text: 'Open SnapTools and start straight away. Every one of the 30 tools is free to use, with no account and no payment. There is nothing to install and no trial that runs out halfway through a job. Whether you need to merge PDF files for work, make a QR code for a poster, or check a loan payment at home, you can open the tool, do the task, and get on with your day.',
   },
@@ -42,7 +42,7 @@ const WHY = [
     text: 'PDFs, images, QR codes, calculators and daily helpers live together, so you never need five different apps. Edit a PDF in the morning, compress an image for an email at lunch, then count the words in a document later on, all from the same place. Your recent tools stay close at hand, which saves hunting through bookmarks when the same job comes up again.',
   },
   {
-    icon: Heart,
+    icon: Smartphone,
     title: 'Made for your phone',
     text: 'Big, clear buttons, fast loading and a Favourites tab to pin the tools you reach for most. Pages stay readable on a small screen, so removing a background from a photo or scanning a document does not turn into a struggle with tiny controls. Save the tools you use every week and they will be waiting for you next time you open the app.',
   },
