@@ -234,7 +234,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <div className="rounded-[24px] border border-black/8 dark:border-white/8 bg-white dark:bg-[#151B2D] divide-y divide-black/8 dark:divide-white/8 overflow-hidden">
         {[
           { id: 'privacy' as const, label: 'Privacy Policy', desc: 'How SnapTools handles your data', icon: Shield },
-          { id: 'terms' as const, label: 'Terms of Use', desc: 'Free browser tools for everyday tasks', icon: FileText },
+          { id: 'terms' as const, label: 'Terms of Use', desc: 'Free tools for everyday tasks', icon: FileText },
           { id: 'about' as const, label: 'About SnapTools', desc: 'Version 1.0.0', icon: Info },
         ].map((row) => {
           const Icon = row.icon;
