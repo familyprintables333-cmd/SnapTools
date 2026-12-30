@@ -19,7 +19,7 @@ import {
   ScanLine,
   AlignLeft,
   CaseSensitive,
-  Sparkles,
+  RemoveFormatting,
   Percent,
   CalendarDays,
   Activity,
@@ -79,7 +79,7 @@ export const ToolIcon: React.FC<ToolIconProps> = ({ id, className = 'w-6 h-6' })
     case 'case-converter':
       return <CaseSensitive className={className} />;
     case 'text-cleaner':
-      return <Sparkles className={className} />;
+      return <RemoveFormatting className={className} />;
     case 'percentage-calc':
       return <Percent className={className} />;
     case 'age-calculator':
