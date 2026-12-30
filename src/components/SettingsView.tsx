@@ -58,19 +58,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 Privacy Policy
               </h1>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                SnapTools runs directly in your browser. All PDF, image, QR, text, calculator, converter, and timer tools work on your device without an account.
+                All PDF, image, QR, text, calculator, converter, and timer tools in SnapTools are free to use without an account.
               </p>
               <h2 className="font-display text-base font-bold text-[#111827] dark:text-[#F8FAFC] pt-2">
                 Files and Camera Access
               </h2>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                Your files are not uploaded to any server. If you use the QR Scanner camera, frames are read in memory on your device and never saved or sent anywhere.
+                Your files are not uploaded to any server. If you use the QR Scanner camera, frames are read in memory and never saved or sent anywhere.
               </p>
               <h2 className="font-display text-base font-bold text-[#111827] dark:text-[#F8FAFC] pt-2">
-                Browser Storage
+                Saved Settings
               </h2>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                SnapTools saves your theme choice, favorites, recents and cookie choice in local storage until you clear site data; the cookie choice is asked again after 6 months. On the website, Google AdSense loads only if you accept cookies and may then use cookies and similar technologies for ads and measurement. In the Android app, Google AdMob may show App Open and Interstitial ads (no Rewarded ads). SnapTools does not request precise GPS location; ad partners may infer approximate location from IP address or device signals. See the Privacy Policy for retention details.
+                SnapTools saves your theme choice, favorites, recents and cookie choice in local storage until you clear site data; the cookie choice is asked again after 6 months. On the website, Google AdSense loads only if you accept cookies and may then use cookies and similar technologies for ads and measurement. In the Android app, Google AdMob may show App Open and Interstitial ads (no Rewarded ads). SnapTools does not request precise GPS location; ad partners may infer approximate location from IP address or similar signals. See the Privacy Policy for retention details.
               </p><button type="button" className="mt-3 rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold" onClick={() => window.dispatchEvent(new Event('snaptools:cookie-reset'))}>Change cookie choices</button>
             </>
           )}
@@ -93,7 +93,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 Your Files
               </h2>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                Because everything runs on your own device, you stay in full control of the files and text you open in SnapTools.
+                You stay in full control of the files and text you open in SnapTools.
               </p>
             </>
           )}
@@ -112,7 +112,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed pt-2">
-                SnapTools puts 30 everyday PDF, Office, image, QR, text, calculator, converter, and timer tools in one place in your browser.
+                SnapTools puts 30 everyday PDF, Office, image, QR, text, calculator, converter, and timer tools in one place.
               </p>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                 SnapTools is free — no sign-up and no paid plans.
