@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Loader2, Sparkles } from 'lucide-react';
+import { Download, Loader2, Eraser } from 'lucide-react';
 import { FileDropZone } from '../../components/FileDropZone';
 import { removeBackgroundAuto, removeBackgroundCleanBackdrop } from '../../utils/bgRemoval';
 import {
@@ -225,7 +225,7 @@ export const BackgroundRemoverTool: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4" />
+                  <Eraser className="w-4 h-4" />
                   <span>Remove Background</span>
                 </>
               )}
