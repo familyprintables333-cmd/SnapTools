@@ -43,8 +43,8 @@ const WHY = [
   },
   {
     icon: Smartphone,
-    title: 'Made for your phone',
-    text: 'Big, clear buttons, fast loading and a Favourites tab to pin the tools you reach for most. Pages stay readable on a small screen, so removing a background from a photo or scanning a document does not turn into a struggle with tiny controls. Save the tools you use every week and they will be waiting for you next time you open the app.',
+    title: 'Simple and clear',
+    text: 'Big, clear buttons, fast loading and a Favourites tab to pin the tools you reach for most. Pages stay clear and readable, so removing a background from a photo or scanning a document stays straightforward. Save the tools you use every week and they will be waiting for you next time you open the app.',
   },
 ];
 
@@ -206,7 +206,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             {mode === 'favourites'
               ? 'Tools you saved for quick access.'
-              : 'Explore 30 smart tools in one place, from a free PDF editor and QR code generator to a smart background remover and a fast image compressor, all ready right in your browser.'}
+              : 'Explore 30 smart tools in one place, from a free PDF editor and QR code generator to a smart background remover and a fast image compressor, all ready to use.'}
           </p>
         </div>
       </section>

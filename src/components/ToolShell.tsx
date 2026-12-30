@@ -58,8 +58,8 @@ export const ToolShell: React.FC<ToolShellProps> = ({
             <div>
               <div className="flex items-center gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
                 <span>{tool.category}</span>
-                <span aria-hidden="true">·</span>
-                <span>Runs in your browser</span>
+                
+                
               </div>
               <h1 className="font-display text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F8FAFC] tracking-tight">
                 {tool.name}

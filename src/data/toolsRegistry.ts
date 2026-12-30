@@ -54,7 +54,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'word-to-pdf',
     name: 'Word to PDF',
-    description: 'Turn .docx Word documents into PDF pages in your browser.',
+    description: 'Turn .docx Word documents into PDF pages.',
     category: 'PDF & Documents',
     popular: true,
     fileTool: true,
@@ -73,7 +73,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'pptx-to-pdf',
     name: 'PowerPoint to PDF',
-    description: 'Turn .pptx slide presentations into PDF pages in your browser.',
+    description: 'Turn .pptx slide presentations into PDF pages.',
     category: 'PDF & Documents',
     fileTool: true,
     accent: 'lime',
@@ -82,7 +82,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
   {
     id: 'pdf-editor',
     name: 'PDF Editor',
-    description: 'Edit PDFs in your browser with text, drawing, highlights, shapes, forms and page tools.',
+    description: 'Edit PDFs with text, drawing, highlights, shapes, forms and page tools.',
     category: 'PDF & Documents',
     popular: true,
     fileTool: true,

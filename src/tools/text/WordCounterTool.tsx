@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Check, Copy, Trash2 } from 'lucide-react';
 
 const SAMPLE_TEXT =
-  'SnapTools helps you count words, edit images, convert PDFs, and run quick math right in your browser without uploading files.';
+  'SnapTools helps you count words, edit images, convert PDFs, and run quick math quickly.';
 
 export const WordCounterTool: React.FC = () => {
   const [text, setText] = useState('');

@@ -40,7 +40,7 @@ export const CookieConsent: React.FC = () => {
   return (
     <div role="dialog" aria-label="Cookie choices" className="fixed inset-x-3 bottom-24 z-[90] mx-auto max-w-xl rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl">
       <p className="text-sm font-semibold text-slate-100">Cookie choices</p>
-      <p className="mt-1 text-xs leading-relaxed text-slate-300">SnapTools uses essential local storage for settings. With your permission, Google AdSense may also use cookies and similar technologies for ads and measurement. Refusing does not block any tool. Your choice is remembered for 6 months and can be changed in Settings. <a className="underline" href="/privacy.html">Privacy Policy</a></p>
+      <p className="mt-1 text-xs leading-relaxed text-slate-300">We use cookies to remember your settings and, with your permission, to show ads. Refusing won't block any tool. <a className="underline" href="/privacy.html">Privacy Policy</a></p>
       <div className="mt-3 flex gap-3">
         <button type="button" className={btn} onClick={() => choose('refused')}>Refuse</button>
         <button type="button" className={btn} onClick={() => choose('accepted')}>Accept</button>
